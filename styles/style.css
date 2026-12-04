@@ -1,1 +1,27 @@
-*,*::before,*::after{box-sizing:border-box}html,body{height:100%}body{position:relative;min-width:800px;height:inherit;margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#171717;color:#fff}.page__video{position:absolute;inset:0;width:100%;height:100%;/* TODO object-fit/object-position */z-index:-2}body::before{/* TODO overlay */}.page__title{position:relative;z-index:1;margin:0;padding:10vh 8vw;font-size:clamp(52px,8vw,120px);line-height:.9;text-transform:uppercase}.page__mark{color:#d8ff55}.page__title:hover::after{/* TODO tooltip */}
+* { box-sizing: border-box; }
+body {
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: #171717;
+}
+.page__video, body::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.page__video { object-fit: cover; object-position: center; z-index: 0; }
+body::before { content: ""; background: #10121cc4; z-index: 1; pointer-events: none; }
+.page__title { position: relative; z-index: 2; margin: 0 8vw; font-size: clamp(2rem, 8vw, 7rem); text-transform: uppercase; }
+.page__mark::before { content: "✦"; color: #d8ff55; }
+.page__title:hover::after, .page__title:focus-visible::after {
+    content: "Учебная медиакомпозиция\A Слой с видео находится под текстом.";
+    display: block;
+    white-space: pre;
+    font-size: clamp(.7rem, 2.5vw, 1rem);
+    text-transform: none;
+    padding: .75em;
+    background: #171717;
+    width: fit-content;
+    margin-top: .5em;
+}
